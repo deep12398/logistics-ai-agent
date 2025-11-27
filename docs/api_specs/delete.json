@@ -1,0 +1,46 @@
+{
+  "api_name": "delete",
+  "display_name": "删除运单 delete",
+  "description": "通过此接口可删除未收货的运单。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/delete",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "level": 0,
+      "name": "datas",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "0：表示成功，-1：表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    }
+  ],
+  "request_example": "{\n    \"authorization\": {\n        \"code\": \"David\",\n        \"token\": \"48720a65-5151-42a9-802d-91aebfa382fe\"\n    },\n    \"datas\": {\n        \"customernumber\": \"T620230804212\"\n    }\n}",
+  "response_example": "{\n    \"code\": -1,\n    \"msg\": \"删除失败：运单已收货，不可删除\"\n}"
+}

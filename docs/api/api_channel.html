@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>跨境伙伴 T6软件 API 接口文档</title>
+	<link rel="stylesheet" href="/resources/css/doc.css" media="all">
+	<meta charset="utf-8">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<!-- 屏蔽自动识别电话、邮箱、网站地址 -->
+<meta name="format-detection" content="telephone=no,email=no,address=no"> 
+<link rel="stylesheet" href="/resources/layui-v2.5.6/layui/css/layui.css" media="all">
+<link rel="stylesheet" href="/resources/layuiAdmin/style/admin.css" media="all">
+<!-- 重写样式 -->
+<link rel="stylesheet" href="/resources/css/customize.css" media="all">	<style>
+
+	h3{
+		font-weight: bold;
+	}
+	
+	td [data-api]{
+		color: blue;
+		cursor: pointer;
+	}
+	
+	.layui-card-header{
+		padding-left: 10px;
+		background-color: #fff;
+		color: #009688;
+		cursor: pointer;
+	}
+	.layui-card-body{
+		padding: 0 5px;
+	}
+	.apilist{
+		display: block;
+		position: relative; 
+		text-align: center;
+		font-size: 18px;
+		line-height: 28px;
+		padding: 7px 0;
+		color: #009688;
+		background-color: #fff;
+		-moz-box-shadow: 3px 0 5px #ccc; /* 老的 Firefox */
+		box-shadow: 3px 0 5px #ccc;
+		z-index: 999;
+		margin-bottom: 5px;
+	}
+	.apiname{
+		display: block;
+		position: relative; 
+		text-align: center;
+		font-size: 18px;
+		line-height: 28px;
+		padding: 10px 0;
+		color: #009688;
+		background-color: #fff;
+		-moz-box-shadow: 3px 0 5px #ccc; /* 老的 Firefox */
+		box-shadow: 3px 0 5px #ccc;
+		z-index: 999;
+		margin-bottom: 5px;
+	}
+	
+	.apiname:before, .apiname:after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		background: #ccc; 
+		width: 30%;
+		height: 1px;
+	}
+	.apiname:before{
+		left: 2%;
+	}
+	.apiname:after{
+		right: 2%;
+	}
+	#api_list li{
+		line-height: 32px;
+		height: 32px;
+		border-left: 5px solid #009688;
+		padding: 3px 5px;
+		margin-bottom: 10px;
+		background-color: #f0f0f0;
+		cursor: pointer;
+	}
+	#api_list li:hover{
+		font-weight: bold;
+	}
+	.layui-show{
+		font-weight: bold;
+		color: #009688;
+	}
+	html{
+		background-color: #f0f0f0;
+	}
+</style>
+</head>
+<body>
+	
+   	
+	<div class="layui-main">
+		<div class="layui-row layui-col-space10">
+  		<div class="layui-col-sm3" style=''>
+		  	<div class="apilist">API 接口文档</div>
+		  	<div style="background-color:#fff; margin-top: 5px; padding: 5px;">
+			  	<ul id="api_list" class="layui-unselect" outheight="65">
+			    		<li data-api="createOrder" >批量下单 Create Order</li>
+			    		<li data-api="createFbaOrder" >Fba批量下单 Create Fba Order</li>
+			    		<li data-api="label" >获取标签 Label</li>
+			    		<li data-api="Express" >获取面单 Express</li>
+			    		<li data-api="delete" >删除运单 delete</li>
+			    		<li data-api="waybillnumber" >获取单号 Waybillnumber</li>
+			    		<li data-api="pageOrders" >分页查询运单 pageOrders</li>
+			    		<li data-api="orderAnnexs" >获取运单附件 orderAnnexs</li>
+			    		<li data-api="orderRecSheets" >获取运单费用 orderRecSheets</li>
+			    		<li data-api="searchChannelPrice" >运费试算 searchChannelPrice</li>
+			    		<li data-api="orderAmt" >获取运单预扣金额 orderAmt</li>
+			    		<li data-api="orderVolume" >获取运单收货材积信息 orderVolume</li>
+			    		<li data-api="orderPickup" >获取运单提货信息 orderPickup</li>
+			    		<li data-api="equipReceipt" >设备收货  equipReceipt</li>
+			    		<li data-api="uploadBoxPicture" >上传收货图片  uploadBoxPicture</li>
+			    		<li data-api="channel" >查询渠道 Channel</li>
+			    		<li data-api="insurance" >查询投保类型  Insurance</li>
+			    		<li data-api="productType" >查询物品类别  Product Type</li>
+			    		<li data-api="declareType" >查询报关类型  Declare Type</li>
+			    		<li data-api="destination" >查询目的地  Destination</li>
+			    		<li data-api="currency" >查询币别  Currency</li>
+			    		<li data-api="termsofsalecode" >查询销售条款  Terms of sale</li>
+			    		<li data-api="exportreasoncode" >查询出口原因  Export reason</li>
+			    		<li data-api="track" >查询轨迹  Track</li>
+			    		<li data-api="price" >查询报价  Price</li>
+			    		<li data-api="dataPush" >数据推送 Data Push</li>
+			    		<li data-api="receivePlatformData" >接收平台信息 Receive PlatformData</li>
+			  	</ul>
+			  </div>
+		</div>
+
+  		<div class="layui-col-sm9" style="padding-top: 0px;">
+  				<div class="apiname">查询渠道 Channel</div>
+<div outHeight="53">
+	<div class="layui-card">
+		<div class="layui-card-header layui-unselect">
+			接口说明
+			<i class="layui-icon layui-icon-down"></i>
+		</div>
+		<div class="layui-card-body">
+			<div>通过此接口可查询系统渠道信息。</div>
+			<div style="color:red;">重要提示：系统需包含上下游板块，否则无法正常使用该接口。</div>
+			<br>
+			<div>
+				接口地址： <b>http://www.cntodd.top//api/order/channel</b>
+			</div>
+			<div>
+				请求方式： <b>POST</b>
+			</div>
+		</div>
+	</div>
+	
+	<div class="layui-card">
+		<div class="layui-card-header layui-unselect">
+			请求参数
+			<i class="layui-icon layui-icon-down"></i>
+		</div>
+		<div class="layui-card-body">
+			<h3>请求字段说明</h3>
+			<table class="layui-table" lay-size="sm">
+				<thead>
+					<tr>
+						<th colspan='3'>字段名称</th>
+						<th>字段类型</th>
+						<th>字段长度</th>
+						<th>是否必需</th>
+						<th>字段说明</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td colspan='3'>authorization</td>
+						<td>JSONObject</td>
+						<td></td>
+						<td></td>
+						<td></td>
+					</tr>
+					<tr>
+						<td colspan='2' style='width:10px;'></td>
+						<td>code</td>
+						<td>String</td>
+						<td>5-20</td>
+						<td>Y</td>
+						<td>客户编码</td>
+					</tr>
+					<tr>
+						<td colspan='2'></td>
+						<td>token</td>
+						<td>String</td>
+						<td>50</td>
+						<td>Y</td>
+						<td>API授权码</td>
+					</tr>
+				</tbody>
+			</table>
+			
+			<h3>请求报文示例</h3>
+			<pre class="layui-code layui-box layui-code-view" lay-title="请求报文">{
+			    "authorization": {
+			        "code": "KJHB",
+			        "token": "c60bf762-01f7-470e-8c8f-acde06c81fed"
+			    }
+			}</pre>
+		</div>
+	</div>
+	
+	<div class="layui-card">
+		<div class="layui-card-header layui-unselect">
+			响应数据
+			<i class="layui-icon layui-icon-down"></i>
+		</div>
+		<div class="layui-card-body">
+			<h3>响应字段说明</h3><table class="layui-table" lay-size="sm">
+			<thead>
+				<tr>
+					<th colspan='2'>字段名称</th>
+					<th>字段说明</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td colspan='2'>code</td>
+					<td>接口请求是否通过0：表示接口请求通过，其他表示失败</td>
+				</tr>
+				<tr>
+					<td colspan='2'>msg</td>
+					<td>说明信息</td>
+				</tr>
+				<tr>
+					<td colspan='2'>data</td>
+					<td></td>
+				</tr>
+				<tr>
+					<td></td>
+					<td>channelid</td>
+					<td>渠道代码</td>
+				</tr>
+				<tr>
+					<td></td>
+					<td>channeltype</td>
+					<td>渠道类型</td>
+				</tr>
+				<tr>
+					<td></td>
+					<td>channelname</td>
+					<td>渠道简称</td>
+				</tr>
+				<tr>
+					<td></td>
+					<td>channelnamecn</td>
+					<td>渠道中文名称</td>
+				</tr>
+				<tr>
+					<td></td>
+					<td>channelnameen</td>
+					<td>渠道英文名称</td>
+				</tr>
+			</tbody>
+		</table>
+			
+			<h3>响应数据示例</h3>
+		<pre class="layui-code layui-box layui-code-view" lay-title="响应报文" lay-height="750px">{
+		    "code": 0,
+		    "msg": "调用成功",
+		    "data": [
+		        {
+		            "channelid": "CN_EMS",
+		            "channeltype": "快递",
+		            "channelname": "中国邮政",
+		            "channelnamecn": "中国邮政",
+		            "channelnameen": "China Post"
+		        },
+		        {
+		            "channelid": "HK_TNT",
+		            "channeltype": "专线",
+		            "channelname": "香港TNT",
+		            "channelnamecn": "香港TNT",
+		            "channelnameen": "Hong Kong TNT"
+		        },
+		        {
+		            "channelid": "MS_KQ",
+		            "channeltype": "专线",
+		            "channelname": "美森快船",
+		            "channelnamecn": "美森快船",
+		            "channelnameen": "Mason Clippers"
+		        }
+		    ]
+		}</pre>
+			
+		</div>
+	</div>
+	
+</div>	  	</div>
+  	</div>
+</div>
+<!-- 让IE8/9支持媒体查询，从而兼容栅格 -->
+<!--[if lt IE 9]>
+  <script src="https://cdn.staticfile.org/html5shiv/r29/html5.min.js"></script>
+  <script src="https://cdn.staticfile.org/respond.js/1.4.2/respond.min.js"></script>
+<![endif]-->
+<script src="/resources/layui-v2.5.6/layui/layui.js?v="></script>
+<script src="/resources/js/jquery.min.js"></script>
+<script src="/resources/js/base64.js"></script>
+<script src="/resources/js/jquery.qrcode.min.js"></script> 
+<script src="/resources/js/math.min.js"></script>
+<script src="/resources/layuiAdmin/modules/decimal.js"></script>
+<script>
+	layui.config({
+		version: '',
+		base : '/resources/layuiAdmin/' //静态资源所在路径
+	}).extend({
+		index : 'lib/index' //主入口模块
+	});
+</script><script>
+layui.use(['index', 'common', 'code'], function(){
+   	var $ = layui.$;
+
+   	layui.code({elem: 'pre', about: false});
+	$("[data-api='channel']").addClass("layui-show");
+   	
+   	$("[data-api]").click(function(){
+   		var api = $(this).attr("data-api");
+   		location.href = '/api/doc?api='+api;
+   	})
+   	
+   	$(".layui-card-header").click(function(){
+   		$(this).siblings(".layui-card-body").addClass("layui-anim layui-anim-upbit").toggle();
+   		$(this).find(".layui-icon").toggleClass("layui-icon-up layui-icon-down");
+   	})
+   	
+});
+</script>
+</body>
+</html>

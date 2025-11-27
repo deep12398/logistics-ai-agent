@@ -1,0 +1,35 @@
+{
+  "api_name": "receivePlatformData",
+  "display_name": "接收平台信息 Receive PlatformData",
+  "description": "通过此接口可接收平台标签和尾程单号",
+  "important_notes": [],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/receivePlatformData",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [],
+  "response_fields": [
+    {
+      "name": "Y",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "String",
+      "description": "Y"
+    },
+    {
+      "name": "String",
+      "description": "Y"
+    },
+    {
+      "name": "String",
+      "description": "Y"
+    }
+  ],
+  "request_example": "{\n\t\t\t    \"authorization\": {\n\t\t\t\t\t        \"code\":\"KJHB\",\n\t\t\t        \"token\":\"c60bf762-01f7-470e-8c8f-acde06c81fed\",\n\t\t\t    },\n\t\t\t\t   \"numbertype\":\"0\",//单号类型，0=系统单号，1=参考号，2=运单号\n\t\t\t    \"datas\": [{\n\t\t\t        \"systemnumber\":\"test001\",//单号\n\t\t\t        \"platformbillid\":\"PO-123456\",//尾程单号\n\t\t\t        \"labeldata\":\"http://dev.t6soft.com/resources/upload/order/label/platformLabel/2025-06-09/PO-164-15445377874552035/PO-164-15445377874552035.PDF\"  //PDF文件URL路径\n\t\t\t    }]\n\t\t\t}",
+  "response_example": "{\n    \"code\": 0,\n    \"msg\": \"接收成功\",\n    \"datas\": [{\n        \"systemnumber\": \"单号\",\n        \"code\": \"-1\",\n        \"msg\": \"文件异常\"\n    }]\n}"
+}

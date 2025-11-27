@@ -1,0 +1,42 @@
+{
+  "api_name": "channel",
+  "display_name": "查询渠道 Channel",
+  "description": "通过此接口可查询系统渠道信息。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/channel",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n\t\t\t    \"authorization\": {\n\t\t\t        \"code\": \"KJHB\",\n\t\t\t        \"token\": \"c60bf762-01f7-470e-8c8f-acde06c81fed\"\n\t\t\t    }\n\t\t\t}",
+  "response_example": "{\n\t\t    \"code\": 0,\n\t\t    \"msg\": \"调用成功\",\n\t\t    \"data\": [\n\t\t        {\n\t\t            \"channelid\": \"CN_EMS\",\n\t\t            \"channeltype\": \"快递\",\n\t\t            \"channelname\": \"中国邮政\",\n\t\t            \"channelnamecn\": \"中国邮政\",\n\t\t            \"channelnameen\": \"China Post\"\n\t\t        },\n\t\t        {\n\t\t            \"channelid\": \"HK_TNT\",\n\t\t            \"channeltype\": \"专线\",\n\t\t            \"channelname\": \"香港TNT\",\n\t\t            \"channelnamecn\": \"香港TNT\",\n\t\t            \"channelnameen\": \"Hong Kong TNT\"\n\t\t        },\n\t\t        {\n\t\t            \"channelid\": \"MS_KQ\",\n\t\t            \"channeltype\": \"专线\",\n\t\t            \"channelname\": \"美森快船\",\n\t\t            \"channelnamecn\": \"美森快船\",\n\t\t            \"channelnameen\": \"Mason Clippers\"\n\t\t        }\n\t\t    ]\n\t\t}"
+}

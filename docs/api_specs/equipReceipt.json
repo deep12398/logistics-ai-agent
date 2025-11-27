@@ -1,0 +1,140 @@
+{
+  "api_name": "equipReceipt",
+  "display_name": "设备收货  equipReceipt",
+  "description": "通过此接口接收外接硬件设备推送的订单操作信息。",
+  "important_notes": [],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/equipReceipt",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "type",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "扫描单号类型Have：扫主单号（按票）System：系统子单号Fba：FBA箱号Client：客户子单号Transfer：转单子单号"
+    },
+    {
+      "level": 0,
+      "name": "userid",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "仓库收货操作人（T6系统登录名）"
+    },
+    {
+      "level": 0,
+      "name": "companycode",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "收货公司"
+    },
+    {
+      "level": 0,
+      "name": "sitecode",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "收货站点"
+    },
+    {
+      "level": 0,
+      "name": "token",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "效验token"
+    },
+    {
+      "level": 0,
+      "name": "equipCode",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "设备编号注意：请与T6系统设备收货界面填写的设备编号保持一致，否则无法读取到数据"
+    },
+    {
+      "level": 0,
+      "name": "orderNo",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "扫描单号"
+    },
+    {
+      "level": 0,
+      "name": "weight",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "重量"
+    },
+    {
+      "level": 0,
+      "name": "weightunit",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "重量单位（kg / g）默认为 g"
+    },
+    {
+      "level": 0,
+      "name": "number",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "件数"
+    },
+    {
+      "level": 0,
+      "name": "length",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "长（cm）"
+    },
+    {
+      "level": 0,
+      "name": "width",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "宽（cm）"
+    },
+    {
+      "level": 0,
+      "name": "height",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "高（cm）"
+    },
+    {
+      "level": 0,
+      "name": "childimg",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "过机拍照图片（Base64）"
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    }
+  ],
+  "request_example": "{\n    \"equipCode\": \"EC01\",\n    \"orderNo\": \"1Z64604F6796235492\",\n    \"weight\": \"100\",\n    \"weightunit\": \"g\",\n    \"number\": \"1\",\n    \"length\": \"50\",\n    \"width\": \"50\",\n    \"height\": \"50\",\n    \"childimg\": \"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQ==\"\n}",
+  "response_example": "成功：\n\t\t\t{\n\t\t\t    \"msg\": \"正常\",\n\t\t\t    \"code\": \"0\"\n\t\t\t}\n\t\t\t失败：\n\t\t\t{\n\t\t\t    \"msg\": \"推送数据失败，请在T6系统查看失败原因\",\n\t\t\t    \"code\": \"-1\"\n\t\t\t}"
+}

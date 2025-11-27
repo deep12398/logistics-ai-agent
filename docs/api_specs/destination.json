@@ -1,0 +1,31 @@
+{
+  "api_name": "destination",
+  "display_name": "查询目的地  Destination",
+  "description": "通过此接口可查询系统支持的目的地信息。",
+  "important_notes": [],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/searchDest?desttype=目的地类型&amp;dest=目的地",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "GET",
+  "request_params": [],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n    \"msg\": \"success\",\n    \"code\": 0,\n    \"data\": [\n        {\n            \"destName\": \"加拿大\",\n            \"destCode\": \"CA\",\n            \"deststr\": \"CA - 加拿大\"\n        }\n    ]\n}",
+  "response_example": ""
+}

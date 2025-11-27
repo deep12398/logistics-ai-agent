@@ -1,0 +1,1113 @@
+{
+  "api_name": "createOrder",
+  "display_name": "批量下单 Create Order",
+  "description": "通过此接口可实现客户批量提交订单数据下单到系统。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。",
+    "下单到草稿：http://www.cntodd.top//api/order/create(注意：如果提交的运单客户参考号1系统中已存在且状态为草稿则修改原运单)",
+    "下单到预报：http://www.cntodd.top//api/order/createForecast(注意：如果提交的运单客户参考号1系统中已存在则不允许重复提交)"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/create",
+      "description": "下单到草稿",
+      "note": "(注意：如果提交的运单客户参考号1系统中已存在且状态为草稿则修改原运单)"
+    },
+    {
+      "url": "http://www.cntodd.top//api/order/createForecast",
+      "description": "下单到预报",
+      "note": "(注意：如果提交的运单客户参考号1系统中已存在则不允许重复提交)"
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": "接口效验信息"
+    },
+    {
+      "level": 0,
+      "name": "datas",
+      "type": "JSONArray",
+      "length": "",
+      "required": false,
+      "description": "本次提交数据集"
+    },
+    {
+      "level": 0,
+      "name": "channelid",
+      "type": "String",
+      "length": "20",
+      "required": true,
+      "description": "收货渠道"
+    },
+    {
+      "level": 0,
+      "name": "customernumber1",
+      "type": "String",
+      "length": "50",
+      "required": true,
+      "description": "客户参考号1"
+    },
+    {
+      "level": 0,
+      "name": "customernumber2",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "客户参考号2"
+    },
+    {
+      "level": 0,
+      "name": "fbanumber",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "FBA ID"
+    },
+    {
+      "level": 0,
+      "name": "number",
+      "type": "Integer",
+      "length": "",
+      "required": true,
+      "description": "总件数"
+    },
+    {
+      "level": 0,
+      "name": "isbattery",
+      "type": "Integer",
+      "length": "",
+      "required": true,
+      "description": "是否带电(0：否，1：是)"
+    },
+    {
+      "level": 0,
+      "name": "ismagnet",
+      "type": "Integer",
+      "length": "",
+      "required": true,
+      "description": "是否带磁(0：否，1：是)"
+    },
+    {
+      "level": 0,
+      "name": "isliquid",
+      "type": "Integer",
+      "length": "",
+      "required": true,
+      "description": "是否液体(0：否，1：是)"
+    },
+    {
+      "level": 0,
+      "name": "ispowder",
+      "type": "Integer",
+      "length": "",
+      "required": true,
+      "description": "是否粉末(0：否，1：是)"
+    },
+    {
+      "level": 0,
+      "name": "isinsurance",
+      "type": "Integer",
+      "length": "",
+      "required": false,
+      "description": "是否投保(0：否，1：是)"
+    },
+    {
+      "level": 0,
+      "name": "insurancevalue",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "投保金额,投保则必需"
+    },
+    {
+      "level": 0,
+      "name": "insurancetypepkid",
+      "type": "Integer",
+      "length": "",
+      "required": false,
+      "description": "投保类型 通过调用[ 查询投保类型 ]接口获取,投保则必需"
+    },
+    {
+      "level": 0,
+      "name": "insurancecurrency",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "投保币别 通过调用[ 查询币别 ]接口获取,投保则必需"
+    },
+    {
+      "level": 0,
+      "name": "forecastweight",
+      "type": "Double",
+      "length": "",
+      "required": true,
+      "description": "预报总重量(KG)"
+    },
+    {
+      "level": 0,
+      "name": "forecastsquare",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "预报方数"
+    },
+    {
+      "level": 0,
+      "name": "packagetypecode",
+      "type": "String",
+      "length": "1",
+      "required": false,
+      "description": "包裹类型  [ G：礼品，C：商品货样，D：文件，O：其它 ]"
+    },
+    {
+      "level": 0,
+      "name": "goodstypecode",
+      "type": "String",
+      "length": "3",
+      "required": false,
+      "description": "货物类型  [ WPX：包裹，DOC：文件，PAK：PAK袋 ]"
+    },
+    {
+      "level": 0,
+      "name": "declaretypepkid",
+      "type": "Integer",
+      "length": "",
+      "required": false,
+      "description": "报关类型 通过调用[ 查询报关类型 ]接口获取"
+    },
+    {
+      "level": 0,
+      "name": "termsofsalecode",
+      "type": "String",
+      "length": "3",
+      "required": false,
+      "description": "销售条款  通过调用[ 查询销售条款 ]接口获取"
+    },
+    {
+      "level": 0,
+      "name": "exportreasoncode",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "出口原因   通过调用[ 查询出口原因 ]接口获取"
+    },
+    {
+      "level": 0,
+      "name": "producttypepkid",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "物品类别   通过调用[ 查询物品类别 ]接口获取"
+    },
+    {
+      "level": 0,
+      "name": "feepaytype",
+      "type": "String",
+      "length": "2",
+      "required": false,
+      "description": "运费支付方式 [ CC：到付，PP：预付，TP：第三方 ]"
+    },
+    {
+      "level": 0,
+      "name": "feepayname",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "运费支付公司或名称"
+    },
+    {
+      "level": 0,
+      "name": "feepayaccountnumber",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "运费支付账号"
+    },
+    {
+      "level": 0,
+      "name": "feepaycountrycode",
+      "type": "String",
+      "length": "5",
+      "required": false,
+      "description": "运费支付账号对应国家"
+    },
+    {
+      "level": 0,
+      "name": "feepaypostcode",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "运费支付账号对应邮编"
+    },
+    {
+      "level": 0,
+      "name": "taxpaytype",
+      "type": "String",
+      "length": "2",
+      "required": false,
+      "description": "税金支付方式  [ CC：到付，PP：预付，TP：第三方 ]"
+    },
+    {
+      "level": 0,
+      "name": "taxpayname",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "税金支付公司或名称"
+    },
+    {
+      "level": 0,
+      "name": "taxpayaccountnumber",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "税金支付账号"
+    },
+    {
+      "level": 0,
+      "name": "taxpaycountrycode",
+      "type": "String",
+      "length": "5",
+      "required": false,
+      "description": "税金支付账号对应国家"
+    },
+    {
+      "level": 0,
+      "name": "taxpayzipcode",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "税金支付账号对应邮编"
+    },
+    {
+      "level": 0,
+      "name": "note",
+      "type": "String",
+      "length": "255",
+      "required": false,
+      "description": "运单备注"
+    },
+    {
+      "level": 0,
+      "name": "othernote",
+      "type": "String",
+      "length": "255",
+      "required": false,
+      "description": "其他备注"
+    },
+    {
+      "level": 0,
+      "name": "countrycode",
+      "type": "String",
+      "length": "2",
+      "required": true,
+      "description": "收件人国家编码"
+    },
+    {
+      "level": 0,
+      "name": "fbawarehousecode",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "FBA仓码"
+    },
+    {
+      "level": 0,
+      "name": "consigneeaddresstype",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "收件人地址类型"
+    },
+    {
+      "level": 0,
+      "name": "consigneename",
+      "type": "String",
+      "length": "100",
+      "required": true,
+      "description": "收件人名称"
+    },
+    {
+      "level": 0,
+      "name": "consigneecorpname",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "收件人公司"
+    },
+    {
+      "level": 0,
+      "name": "consigneeaddress1",
+      "type": "String",
+      "length": "100",
+      "required": true,
+      "description": "收件人地址1"
+    },
+    {
+      "level": 0,
+      "name": "consigneeaddress2",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "收件人地址2"
+    },
+    {
+      "level": 0,
+      "name": "consigneeaddress3",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "收件人地址3"
+    },
+    {
+      "level": 0,
+      "name": "consigneecity",
+      "type": "String",
+      "length": "50",
+      "required": true,
+      "description": "收件人城市"
+    },
+    {
+      "level": 0,
+      "name": "consigneezipcode",
+      "type": "String",
+      "length": "10",
+      "required": true,
+      "description": "收件人邮编"
+    },
+    {
+      "level": 0,
+      "name": "consigneeprovince",
+      "type": "String",
+      "length": "50",
+      "required": true,
+      "description": "收件人省州"
+    },
+    {
+      "level": 0,
+      "name": "consigneearea",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "收件人区"
+    },
+    {
+      "level": 0,
+      "name": "consigneetel",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "收件人电话"
+    },
+    {
+      "level": 0,
+      "name": "consigneemobile",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "收件人手机"
+    },
+    {
+      "level": 0,
+      "name": "consigneehousenumber",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "收件人门牌号"
+    },
+    {
+      "level": 0,
+      "name": "consigneetaxnumber",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "收件人税号"
+    },
+    {
+      "level": 0,
+      "name": "consigneeemail",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "收件人邮箱"
+    },
+    {
+      "level": 0,
+      "name": "senderaddresstype",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "寄件人地址类型"
+    },
+    {
+      "level": 0,
+      "name": "sendercountrycode",
+      "type": "String",
+      "length": "2",
+      "required": false,
+      "description": "寄件人国家编码"
+    },
+    {
+      "level": 0,
+      "name": "sendername",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "寄件人名称"
+    },
+    {
+      "level": 0,
+      "name": "sendercorpname",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "寄件人公司"
+    },
+    {
+      "level": 0,
+      "name": "senderaddress1",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "寄件人地址1"
+    },
+    {
+      "level": 0,
+      "name": "senderaddress2",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "寄件人地址2"
+    },
+    {
+      "level": 0,
+      "name": "senderaddress3",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "寄件人地址3"
+    },
+    {
+      "level": 0,
+      "name": "sendercity",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "寄件人城市"
+    },
+    {
+      "level": 0,
+      "name": "senderzipcode",
+      "type": "String",
+      "length": "10",
+      "required": false,
+      "description": "寄件人邮编"
+    },
+    {
+      "level": 0,
+      "name": "senderprovince",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "寄件人省州"
+    },
+    {
+      "level": 0,
+      "name": "senderarea",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "寄件人区"
+    },
+    {
+      "level": 0,
+      "name": "sendertel",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "寄件人电话"
+    },
+    {
+      "level": 0,
+      "name": "sendermobile",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "寄件人手机"
+    },
+    {
+      "level": 0,
+      "name": "sendetaxnumber",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "寄件人税号"
+    },
+    {
+      "level": 0,
+      "name": "senderemail",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "寄件人邮箱"
+    },
+    {
+      "level": 0,
+      "name": "notifyname",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "另通知人/进口商名称"
+    },
+    {
+      "level": 0,
+      "name": "notifycorpname",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "另通知人/进口商公司"
+    },
+    {
+      "level": 0,
+      "name": "notifycountrycode",
+      "type": "String",
+      "length": "5",
+      "required": false,
+      "description": "另通知人/进口商国家"
+    },
+    {
+      "level": 0,
+      "name": "notifyaddress1",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "另通知人/进口商地址1"
+    },
+    {
+      "level": 0,
+      "name": "notifyaddress2",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "另通知人/进口商地址2"
+    },
+    {
+      "level": 0,
+      "name": "notifyaddress3",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "另通知人/进口商地址3"
+    },
+    {
+      "level": 0,
+      "name": "notifycity",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "另通知人/进口商城市"
+    },
+    {
+      "level": 0,
+      "name": "notifyzipcode",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "另通知人/进口商邮编"
+    },
+    {
+      "level": 0,
+      "name": "notifyprovince",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "另通知人/进口商省州"
+    },
+    {
+      "level": 0,
+      "name": "notifytel",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "另通知人/进口商电话"
+    },
+    {
+      "level": 0,
+      "name": "notifymoble",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "另通知人/进口商手机"
+    },
+    {
+      "level": 0,
+      "name": "notifyfax",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "另通知人/进口商传真"
+    },
+    {
+      "level": 0,
+      "name": "notifytaxnumber",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "另通知人/进口商税号"
+    },
+    {
+      "level": 0,
+      "name": "notifyemail",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "另通知人/进口商邮箱"
+    },
+    {
+      "level": 0,
+      "name": "vatnumber",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "VAT/税号"
+    },
+    {
+      "level": 0,
+      "name": "eorinumber",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "EORI/企业号"
+    },
+    {
+      "level": 0,
+      "name": "vatcorpname",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "VAT公司名称"
+    },
+    {
+      "level": 0,
+      "name": "vataddress",
+      "type": "String",
+      "length": "200",
+      "required": false,
+      "description": "VAT公司地址"
+    },
+    {
+      "level": 0,
+      "name": "freight",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "打单运费"
+    },
+    {
+      "level": 0,
+      "name": "extrafees",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "打单杂费"
+    },
+    {
+      "level": 0,
+      "name": "currencycode",
+      "type": "String",
+      "length": "5",
+      "required": false,
+      "description": "费用币别"
+    },
+    {
+      "level": 0,
+      "name": "residential",
+      "type": "String",
+      "length": "1",
+      "required": false,
+      "description": "是否住宅地址（0：否，1：是）"
+    },
+    {
+      "level": 0,
+      "name": "ispaperless",
+      "type": "Integer",
+      "length": "1",
+      "required": false,
+      "description": "是否无纸化（2：是）需接口支持无纸化才生效"
+    },
+    {
+      "level": 0,
+      "name": "deliverysitecode",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "预计交货站点"
+    },
+    {
+      "level": 0,
+      "name": "deliverydate",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "预计交货时间"
+    },
+    {
+      "level": 0,
+      "name": "resdelivertime",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "亚马逊预计送达时段(如：2025-09-30)"
+    },
+    {
+      "level": 0,
+      "name": "interfacefieldvalue",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "其它扩展字段\"{\\\"fapiaohao\\\":\\\"发票号\\\",\\\"invoice_fee\\\":\\\"发票运费\\\",\\\"other_fee\\\":\\\"其他费用\\\"}\""
+    },
+    {
+      "level": 0,
+      "name": "platformbillid",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "尾程单号"
+    },
+    {
+      "level": 0,
+      "name": "labeldata",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "平台标签使用完整的URL传值"
+    },
+    {
+      "level": 0,
+      "name": "ecplatform",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "电商平台"
+    },
+    {
+      "level": 0,
+      "name": "prodsalesname",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "生产销售企业单位"
+    },
+    {
+      "level": 0,
+      "name": "prodsalescode",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "生产销售企业代码"
+    },
+    {
+      "level": 0,
+      "name": "customerchildnumber",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "客户子单号"
+    },
+    {
+      "level": 0,
+      "name": "prenum",
+      "type": "Integer",
+      "length": "",
+      "required": false,
+      "description": "件数"
+    },
+    {
+      "level": 0,
+      "name": "prelength",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "长(CM)"
+    },
+    {
+      "level": 0,
+      "name": "prewidth",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "宽(CM)"
+    },
+    {
+      "level": 0,
+      "name": "preheight",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "高(CM)"
+    },
+    {
+      "level": 0,
+      "name": "prerweight",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "单件重量(KG)"
+    },
+    {
+      "level": 0,
+      "name": "palletnum",
+      "type": "Integer",
+      "length": "",
+      "required": false,
+      "description": "托盘件数"
+    },
+    {
+      "level": 0,
+      "name": "skucode",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "商品SKU"
+    },
+    {
+      "level": 0,
+      "name": "cnname",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "物品中文名"
+    },
+    {
+      "level": 0,
+      "name": "enname",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "物品英文名"
+    },
+    {
+      "level": 0,
+      "name": "weight",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "净重(KG)"
+    },
+    {
+      "level": 0,
+      "name": "mweight",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "毛重(KG)"
+    },
+    {
+      "level": 0,
+      "name": "quantity",
+      "type": "Integer",
+      "length": "",
+      "required": false,
+      "description": "数量"
+    },
+    {
+      "level": 0,
+      "name": "quantityunit",
+      "type": "String",
+      "length": "10",
+      "required": false,
+      "description": "数量单位"
+    },
+    {
+      "level": 0,
+      "name": "price",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "申报单价"
+    },
+    {
+      "level": 0,
+      "name": "declarecurrency",
+      "type": "String",
+      "length": "10",
+      "required": false,
+      "description": "申报币别"
+    },
+    {
+      "level": 0,
+      "name": "hscode",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "海关编码"
+    },
+    {
+      "level": 0,
+      "name": "destinationhscode",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "目的地海关编码"
+    },
+    {
+      "level": 0,
+      "name": "norms",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "规格"
+    },
+    {
+      "level": 0,
+      "name": "note",
+      "type": "String",
+      "length": "200",
+      "required": false,
+      "description": "配货信息"
+    },
+    {
+      "level": 0,
+      "name": "usage",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "用途(中文)"
+    },
+    {
+      "level": 0,
+      "name": "enusage",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "用途(英文)"
+    },
+    {
+      "level": 0,
+      "name": "material",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "材质（中文）"
+    },
+    {
+      "level": 0,
+      "name": "enmaterial",
+      "type": "String",
+      "length": "100",
+      "required": false,
+      "description": "材质(英文)"
+    },
+    {
+      "level": 0,
+      "name": "salesllink",
+      "type": "String",
+      "length": "200",
+      "required": false,
+      "description": "销售链接"
+    },
+    {
+      "level": 0,
+      "name": "origin",
+      "type": "String",
+      "length": "20",
+      "required": false,
+      "description": "产地"
+    },
+    {
+      "level": 0,
+      "name": "brand",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "品牌"
+    },
+    {
+      "level": 0,
+      "name": "model",
+      "type": "String",
+      "length": "50",
+      "required": false,
+      "description": "型号"
+    },
+    {
+      "level": 0,
+      "name": "image",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "产品图片(Base64)"
+    },
+    {
+      "level": 0,
+      "name": "imgext",
+      "type": "String",
+      "length": "",
+      "required": false,
+      "description": "产品图片格式（.gif、.jpg、.png、.jpeg）"
+    },
+    {
+      "level": 0,
+      "name": "isbatterys",
+      "type": "Integer",
+      "length": "",
+      "required": true,
+      "description": "是否带电(0：否，1：是)"
+    },
+    {
+      "level": 0,
+      "name": "ismagnets",
+      "type": "Integer",
+      "length": "",
+      "required": true,
+      "description": "是否带磁(0：否，1：是)"
+    },
+    {
+      "level": 0,
+      "name": "isliquids",
+      "type": "Integer",
+      "length": "",
+      "required": true,
+      "description": "是否液体(0：否，1：是)"
+    },
+    {
+      "level": 0,
+      "name": "ispowders",
+      "type": "Integer",
+      "length": "",
+      "required": true,
+      "description": "是否粉末(0：否，1：是)"
+    },
+    {
+      "level": 0,
+      "name": "priceexport",
+      "type": "Double",
+      "length": "",
+      "required": false,
+      "description": "出口国申报单价"
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n\t\t\t    \"authorization\": {\n\t\t\t        \"code\": \"KJHB\",\n\t\t\t        \"token\": \"c60bf762-01f7-470e-8c8f-acde06c81fed\"\n\t\t\t    },\n\t\t\t    \"datas\": [\n\t\t\t        {\n\t\t\t            \"order\": {\n\t\t\t                \"channelid\": \"HK_TNT\",\n\t\t\t                \"customernumber1\": \"T620200611-1001\",\n\t\t\t                \"customernumber2\": \"\",\n\t\t\t                \"number\": \"1\",\n\t\t\t                \"isbattery\": \"0\",\n\t\t\t                \"isinsurance\": \"0\",\n\t\t\t                \"forecastweight\": \"1.54\",\n\t\t\t                \"packagetypecode\": \"O\",\n\t\t\t                \"goodstypecode\": \"WPX\",\n\t\t\t                \"countrycode\": \"RU\",\n\t\t\t                \"consigneename\": \"Nwabisa Mkaka\",\n\t\t\t                \"consigneecorpname\": \"Nwabisa Mkaka\",\n\t\t\t                \"consigneeaddress1\": \"nah Iskan 2 Khamis\",\n\t\t\t                \"consigneeaddress2\": \"Mushait 62444-8888\",\n\t\t\t                \"consigneeaddress3\": \"\",\n\t\t\t                \"consigneecity\": \"Khamis Mushait\",\n\t\t\t                \"consigneezipcode\": \"13958\",\n\t\t\t                \"consigneeprovince\": \"Asir\",\n\t\t\t                \"consigneetel\": \"546102083\",\n\t\t\t                \"consigneemobile\": \"546102083\",\n\t\t\t                \"consigneehousenumber\": \"A306\",\n\t\t\t                \"consigneetaxnumber\": \"A068-02\",\n\t\t\t                \"consigneeemail\": \"admin@Nwabisa.com\",\n\t\t\t                \"deliverysitecode\": \"0527\"\n\n\t\t\t            },\n\t\t\t            \"volumes\": [\n\t\t\t                {\n\t\t\t                    \"customerchildnumber\": \"CH-85120-1001\",\n\t\t\t                    \"prenum\": \"5\",\n\t\t\t                    \"prewidth\": \"50\",\n\t\t\t                    \"prelength\": \"50\",\n\t\t\t                    \"preheight\": \"50\",\n\t\t\t                    \"prerweight\": \"15.55\"\n\t\t\t                }\n\t\t\t            ],\n\t\t\t            \"items\": [\n\t\t\t                {\n\t\t\t                    \"skucode\": \"PK-08-001\",\n\t\t\t                    \"cnname\": \"手机壳\",\n\t\t\t                    \"enname\": \"iphone case\",\n\t\t\t                    \"hscode\": \"PK896732\",\n\t\t\t                    \"quantity\": \"10\",\n\t\t\t                    \"quantityunit\": \"PCS\",\n\t\t\t                    \"price\": \"5.87\",\n\t\t\t                    \"declarecurrency\": \"USD\",\n\t\t\t                    \"weight\": \"1.15\",\n\t\t\t                    \"origin\": \"CN\",\n\t\t\t                    \"model\": \"P40\",\n\t\t\t                    \"note\": \"华为 P40 手机壳\",\n\t\t\t                    \"material\": \"http://xxx.xxx.xxx\",\n\t\t\t                    \"brand\": \"华为\",\n\t\t\t                    \"usage\": \"\"\n\t\t\t                }\n\t\t\t            ]\n\t\t\t        }\n\t\t\t    ]\n\t\t\t}",
+  "response_example": "{\n    \"code\": 0,\n    \"msg\": \"调用成功\",\n    \"data\": [\n        {\n            \"code\": 0,\n            \"msg\": \"下单成功\",\n            \"customernumber\": \"T620200611-1001\",\n            \"systemnumber\": \"1591857709631\",\n            \"waybillnumber\": \"EV2145664012CN\",\n            \"isRemote\": true,\n            \"childs\": [\n                {\n                    \"customernumber\": \"CH-85120-1001\",\n                    \"systemnumber\": \"1591857709631-1\",\n                    \"tracknumber\": \"1Z76V3R40448621361\"\n                },\n                {\n                    \"customernumber\": \"CH-85120-1002\",\n                    \"systemnumber\": \"1591857709631-2\",\n                    \"tracknumber\": \"1Z76V3R40448621362\"\n                },\n                {\n                    \"customernumber\": \"CH-85120-1003\",\n                    \"systemnumber\": \"1591857709631-3\",\n                    \"tracknumber\": \"1Z76V3R40448621363\"\n                },\n                {\n                    \"customernumber\": \"CH-85120-1004\",\n                    \"systemnumber\": \"1591857709631-4\",\n                    \"tracknumber\": \"1Z76V3R40448621363\"\n                },\n                {\n                    \"customernumber\": \"CH-85120-1005\",\n                    \"systemnumber\": \"1591857709631-5\",\n                    \"tracknumber\": \"1Z76V3R40448621363\"\n                }\n            ]\n        }\n    ]\n}"
+}

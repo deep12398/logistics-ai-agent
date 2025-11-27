@@ -1,0 +1,27 @@
+{
+  "api_name": "dataPush",
+  "display_name": "数据推送 Data Push",
+  "description": "通过此接口可推送特定数据给系统。",
+  "important_notes": [],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/pushData",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    }
+  ],
+  "request_example": "{\n    \"authorization\": {\n        \"token\": \"******\"\n    },\n    \"data\": {\n        \"systemnumber\": \"SYS220117000056\",\n        \"waybillnumber\": \"TNT0000016238CN\",\n        \"customnumber1\": \"096220615000543\",\n        \"datatype\": \"orderProblem\",\n        \"questionId\": 1473,\n        \"questionType\": \"包装破损\",\n        \"questionDesc\": \"您好，客户单号为：096220615000543包装破损，内件完好，需重新包装转运，请确认！\",\n        \"questionTime\": \"2023-07-17 18:13:45\",\n        \"questionStatus\": \"1\"\n    }\n}",
+  "response_example": "{\n\t\t\t    \"code\": 0,\n\t\t\t    \"msg\": \"调用成功\"\n\t\t\t}"
+}

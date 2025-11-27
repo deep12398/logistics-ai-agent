@@ -1,0 +1,130 @@
+{
+  "api_name": "orderRecSheets",
+  "display_name": "获取运单费用 orderRecSheets",
+  "description": "通过此接口可获取运单的应收费用。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/recsheet",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "level": 0,
+      "name": "datas",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": ""
+    },
+    {
+      "name": "msg",
+      "description": ""
+    },
+    {
+      "name": "data",
+      "description": "JSONArray"
+    },
+    {
+      "name": "JSONArray",
+      "description": "费用清单"
+    },
+    {
+      "name": "sheetid",
+      "description": ""
+    },
+    {
+      "name": "accountingperiod",
+      "description": ""
+    },
+    {
+      "name": "status",
+      "description": ""
+    },
+    {
+      "name": "statusName",
+      "description": ""
+    },
+    {
+      "name": "costtype",
+      "description": ""
+    },
+    {
+      "name": "costtypeName",
+      "description": ""
+    },
+    {
+      "name": "currencycode",
+      "description": ""
+    },
+    {
+      "name": "currencyname",
+      "description": ""
+    },
+    {
+      "name": "recamountrmb",
+      "description": ""
+    },
+    {
+      "name": "recamount",
+      "description": ""
+    },
+    {
+      "name": "sourcetypeName",
+      "description": ""
+    },
+    {
+      "name": "price",
+      "description": ""
+    },
+    {
+      "name": "priceunitName",
+      "description": ""
+    },
+    {
+      "name": "priceunitnum",
+      "description": ""
+    },
+    {
+      "name": "recccyrate",
+      "description": ""
+    },
+    {
+      "name": "recratedate",
+      "description": ""
+    },
+    {
+      "name": "occurdate",
+      "description": ""
+    },
+    {
+      "name": "paydate",
+      "description": ""
+    },
+    {
+      "name": "editdate",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n    \"authorization\": {\n        \"code\": \"clientid\",\n        \"token\": \"api-token\"\n    },\n    \"datas\": {\n        \"waybillnumber\": [\n            \"HM08161647\",\n            \"SYS211112000010\"\n        ]\n    }\n}",
+  "response_example": "{\n    \"msg\": \"success\",\n    \"code\": 0,\n    \"data\": [\n        {\n            \"searchNumber\": \"HM08161647\",\n            \"errormsg\": \"查询运单不存在\"\n        },\n        {\n            \"searchNumber\": \"SYS211112000010\",\n            \"waybillnumber\": \"SYS211112000010\",\n            \"pkid\": 46604,\n            \"number\": 10,\n            \"clientweight\": 156.200,\n            \"square\": 2.160000,\n            \"inmweight\": 360.000,\n            \"inrweight\": 156.200,\n            \"recsheetList\": [\n                {\n                    \"sheetid\": \"REC211202000001\",\n                    \"orderpkid\": 46604,\n                    \"accountingperiod\": \"202206\",\n                    \"costtype\": \"CT0040\",\n                    \"costtypename\": \"test\",\n                    \"status\": 1,\n                    \"statusName\": \"待审核\",\n                    \"currencycode\": \"RMB\",\n                    \"currencyname\": \"人民币\",\n                    \"price\": 10.0,\n                    \"priceunit\": \"ordernum\",\n                    \"priceunitnum\": 1.0,\n                    \"recamount\": 10.0,\n                    \"recamountrmb\": 10.0,\n                    \"priceunitName\": \"票数\",\n                    \"recccyrate\": 1.0,\n                    \"recratedate\": \"2021-12-02 16:26:55\",\n                    \"sourcetype\": 3,\n                    \"sourcetypeName\": \"手动添加\",\n                    \"paydate\": \"2021-12-05 00:00:00\",\n                    \"editdate\": \"2021-12-02 16:27:24\",\n                    \"occurdate\": \"2021-12-02 16:26:55\",\n                },\n                // ...\n            ]\n        }\n    ]\n}"
+}

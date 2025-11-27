@@ -1,0 +1,50 @@
+{
+  "api_name": "orderPickup",
+  "display_name": "获取运单提货信息 orderPickup",
+  "description": "通过此接口可获取运单的提货相关信息。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/pickup",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "level": 0,
+      "name": "datas",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": ""
+    },
+    {
+      "name": "msg",
+      "description": ""
+    },
+    {
+      "name": "data",
+      "description": "JSONArray"
+    }
+  ],
+  "request_example": "{\n    \"authorization\": {\n        \"code\": \"test002\",\n        \"token\": \"7a6a2c0d-7508-4113-9c64-037f67e7a13c\"\n    },\n    \"datas\": {\n        \"waybillnumber\": [\n            \"5722916732\",\n            \"1Z1518YW0326750752\",\n            \"SYS211112000010\"\n        ]\n    }\n}",
+  "response_example": "{\n    \"msg\": \"success\",\n    \"code\": 0,\n    \"data\": [\n        {\n            \"searchNumber\": \"5722916732\",\n            \"systemnumber\": \"SYS221114000090\",\n            \"customernumber1\": \"SYS221114000090\",\n            \"waybillnumber\": \"5722916732\",\n            \"pickupnumber\": \"PUK221122000001\",\n            \"pickupway\": \"smqj\",\n            \"pickupwayname\": \"上门取件\",\n            \"driver\": \"nwc\",\n            \"drivername\": \"小聂同学呀\",\n            \"driverphone\": \"13926557055\",\n            \"pickupstatus\": 1,\n            \"pickupstatusname\": \"待确认\",\n            \"pickupaddress\": \"宝源路名优采购中心\",\n            \"contact\": \"聂同学\",\n            \"contactphone\": \"075526499136\",\n            \"pickuptime\": \"2022-11-22 09:48:43\",\n            \"createdate\": \"2022-11-22 09:49:50\"\n        },\n        {\n            \"searchNumber\": \"1Z1518YW0326750752\",\n            \"errormsg\": \"暂未设置提货\"\n        },\n        {\n            \"searchNumber\": \"SYS211112000010\",\n            \"errormsg\": \"查询单号不存在\"\n        }\n    ]\n}"
+}

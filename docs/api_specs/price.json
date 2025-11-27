@@ -1,0 +1,236 @@
+{
+  "api_name": "price",
+  "display_name": "查询报价  Price",
+  "description": "通过此接口可查询指定客户的订单价格信息。",
+  "important_notes": [],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/searchPrice",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "length",
+      "type": "number",
+      "length": "",
+      "required": false,
+      "description": "单件长"
+    },
+    {
+      "level": 0,
+      "name": "width",
+      "type": "number",
+      "length": "",
+      "required": false,
+      "description": "单件宽"
+    },
+    {
+      "level": 0,
+      "name": "height",
+      "type": "number",
+      "length": "",
+      "required": false,
+      "description": "单件高"
+    },
+    {
+      "level": 0,
+      "name": "weight",
+      "type": "number",
+      "length": "",
+      "required": false,
+      "description": "单件重"
+    },
+    {
+      "level": 0,
+      "name": "piece",
+      "type": "number",
+      "length": "",
+      "required": false,
+      "description": "件数，单件材积时件数设为1"
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "channelid",
+      "description": "渠道编码"
+    },
+    {
+      "name": "channelname",
+      "description": "渠道名称"
+    },
+    {
+      "name": "channelnameen",
+      "description": "渠道英文名"
+    },
+    {
+      "name": "channelnamecn",
+      "description": "渠道中文名"
+    },
+    {
+      "name": "label",
+      "description": "渠道标签"
+    },
+    {
+      "name": "volume",
+      "description": "渠道材积除"
+    },
+    {
+      "name": "aging",
+      "description": "渠道时效"
+    },
+    {
+      "name": "note",
+      "description": "渠道备注"
+    },
+    {
+      "name": "...",
+      "description": "其他一些信息字段"
+    },
+    {
+      "name": "code",
+      "description": "物品类别；可通过调用[获取物品类别]接口查看详细信息"
+    },
+    {
+      "name": "channelid",
+      "description": "渠道代码；可通过调用[查询渠道]接口查看详细信息"
+    },
+    {
+      "name": "pricepk",
+      "description": "报价ID"
+    },
+    {
+      "name": "pricename",
+      "description": "报价名称"
+    },
+    {
+      "name": "validbegin",
+      "description": "报价起始时间"
+    },
+    {
+      "name": "validend",
+      "description": "报价截止时间"
+    },
+    {
+      "name": "calcflag",
+      "description": "计价类型， 1： 按票计算，2：按件计算"
+    },
+    {
+      "name": "note",
+      "description": "报价备注"
+    },
+    {
+      "name": "...",
+      "description": "其他一些信息字段"
+    },
+    {
+      "name": "totalWeight",
+      "description": "总实重"
+    },
+    {
+      "name": "totalFinalWeight",
+      "description": "总结算重"
+    },
+    {
+      "name": "weight",
+      "description": "计费重"
+    },
+    {
+      "name": "weightFormula",
+      "description": "计费重计算公式"
+    },
+    {
+      "name": "totalPiece",
+      "description": "总件数"
+    },
+    {
+      "name": "totalVolume",
+      "description": "总材积"
+    },
+    {
+      "name": "m3",
+      "description": "方数"
+    },
+    {
+      "name": "calcFormula",
+      "description": "计算公式"
+    },
+    {
+      "name": "tranCost",
+      "description": "计算运费"
+    },
+    {
+      "name": "calcWeight",
+      "description": "计价重量"
+    },
+    {
+      "name": "calcNum",
+      "description": "计价数量"
+    },
+    {
+      "name": "unitprice",
+      "description": "单价， 运费除以数量"
+    },
+    {
+      "name": "priceWeightInfos",
+      "description": "报价重量段， 计价重量匹配的重量段报价数据信息， 详见priceWeightInfos节点"
+    },
+    {
+      "name": "costtype",
+      "description": "费用类型"
+    },
+    {
+      "name": "amount",
+      "description": "费用金额"
+    },
+    {
+      "name": "ccy",
+      "description": "币别"
+    },
+    {
+      "name": "formula",
+      "description": "计算公式"
+    },
+    {
+      "name": "weightname",
+      "description": "重量段名称"
+    },
+    {
+      "name": "type",
+      "description": "重量段类型。1：单价; 2：金额； 3：首重价格； 4：续重价格；5：续首重价格"
+    },
+    {
+      "name": "priceWeightType",
+      "description": "报价计算方式"
+    },
+    {
+      "name": "goodstype",
+      "description": "重量段包裹类型"
+    },
+    {
+      "name": "lowweight",
+      "description": "最低重量， 单位KG"
+    },
+    {
+      "name": "highweight",
+      "description": "最高重量， 单位KG"
+    },
+    {
+      "name": "unit",
+      "description": "单位重量， 单位KG"
+    },
+    {
+      "name": "calcpricedata",
+      "description": "报价计算金额"
+    },
+    {
+      "name": "calcformula",
+      "description": "报价计算公式"
+    }
+  ],
+  "request_example": "{\n    \"authorization\": {\n        \"code\": \"KJHB\",\n        \"token\": \"c60bf762-01f7-470e-8c8f-acde06c81fed\"\n    },\n    \"datas\": {\n        \"dest\": \"US\",\n        \"desttype\": \"country\",\n        \"goodstype\": \"WPX\",\n        \"producttype\": \"1,6\",\n        \"validate\": \"2021-05-19 14:29:37\",\n        \"volumetype\": \"lwhs\",\n        \"volumes\": [\n            {\n                \"height\": \"10\",\n                \"length\": \"10\",\n                \"piece\": \"1\",\n                \"weight\": \"10\",\n                \"width\": \"10\"\n            },\n            {\n                \"height\": \"20\",\n                \"length\": \"20\",\n                \"piece\": \"3\",\n                \"weight\": \"20\",\n                \"width\": \"20\"\n            }\n        ],\n        \"weight\": \"70.000\",\n        \"piece\": \"4\",\n        \"city\": \"test\",\n        \"zipcode\": \"123\"\n    }\n}",
+  "response_example": "{\n    \"msg\": \"success\",\n    \"code\": 0,\n    \"data\": [\n        {\n            \"dest_area_name\": \"1区\",\n            \"destName\": \"美国\",\n            \"costList\": [],\n            \"channeltypecode\": \"Ocean Shipp\",\n            \"channel\": {\n                \"volume\": \"1000000\",\n                \"channelname\": \"YR美国海运收货\",\n                \"channelid\": \"yrhy\"\n            },\n            \"weightInfos\": {\n                \"totalVolume\": \"0.025\",\n                \"totalFinalWeight\": \"70\",\n                \"totalPiece\": \"4\",\n                \"m3\": \"0.025000\",\n                \"totalWeight\": \"70\",\n                \"weightFormula\": \"如果 结算重 < 21\\n那么 返回 向上进位(结算重,0.5)\\n否则 返回 向上进位(结算重,1)\"\n            },\n            \"weight\": \"70\",\n            \"shiptype\": \"专线\",\n            \"fuelCostRate\": \"含燃油\",\n            \"channel_productypes\": [\n                {\n                    \"code\": 1,\n                    \"channelid\": \"yrhy\"\n                }\n            ],\n            \"unitprice\": null,\n            \"priceAging\": \"\",\n            \"channeltypename\": \"海运\",\n            \"trancostCalcDetail\": [\n                {\n                    \"calcFormula\": \"70*11.5\",\n                    \"realTransUnitprice\": 11.5,\n                    \"tranCost\": 805.0,\n                    \"priceWeightInfos\": [\n                        {\n                            \"calcpriceweight\": 70.0,\n                            \"unit\": 1.0,\n                            \"highweight\": 99.0,\n                            \"lowweight\": 0.0,\n                            \"serialid\": 1,\n                            \"calcformula\": \"70*11.5\",\n                            \"priceWeightType\": \"单价\",\n                            \"pricepk\": 162,\n                            \"type\": 1,\n                            \"weightname\": \"21-99\",\n                            \"goodstype\": \"WPX\",\n                            \"calcpricedata\": \"11.5\"\n                        }\n                    ],\n                    \"unitprice\": 11.5,\n                    \"calcNum\": 1,\n                    \"calcWeight\": 70.0\n                }\n            ],\n            \"priceUpdatetime\": \"2022-02-21 14:42:40\",\n            \"price\": {\n                \"note\": \"\",\n                \"pricename\": \"YR美国海运收货_20210323164359\",\n                \"ccycode\": \"RMB\",\n                \"pricepk\": 162,\n                \"calcflag\": \"1\"\n            },\n            \"totalCostFormula\": null,\n            \"totalCostCcy\": \"RMB\",\n            \"tranCost\": 805.0,\n            \"tranCostCcy\": \"RMB\",\n            \"goodstype\": \"包裹\",\n            \"totalCost\": 805.0,\n            \"fuelCost\": null\n        }\n    ]\n}"
+}

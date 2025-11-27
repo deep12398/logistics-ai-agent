@@ -1,0 +1,50 @@
+{
+  "api_name": "label",
+  "display_name": "获取标签 Label",
+  "description": "通过此接口可获取标签文件。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/label",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "level": 0,
+      "name": "datas",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n\t\t\t    \"authorization\": {\n\t\t\t        \"code\": \"KJHB\",\n\t\t\t        \"token\": \"c60bf762-01f7-470e-8c8f-acde06c81fed\"\n\t\t\t    },\n\t\t\t    \"datas\": {\n\t\t\t        \"printType\": \"A4\",\n\t\t\t        \"printInvoice\": \"invoice\",\n\t\t\t        \"customernumber\": [\n\t\t\t            \"T620200611-1001\",\n\t\t\t            \"T620200611-1002\"\n\t\t\t        ]\n\t\t\t    }\n\t\t\t}",
+  "response_example": "{\n\t\t\t    \"code\": 0,\n\t\t\t    \"msg\": \"调用成功\",\n\t\t\t    \"data\": {\n\t\t\t        \"url\": \"http://www.cntodd.top//upload/order/label/2020-06-12/66AC9F263B874B4DACBB03C9A081DADE.PDF\"\n\t\t\t    }\n\t\t\t}"
+}

@@ -1,0 +1,42 @@
+{
+  "api_name": "orderVolume",
+  "display_name": "获取运单收货材积信息 orderVolume",
+  "description": "通过此接口可获取运单的收货材积相关信息。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/orderVolume",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "level": 0,
+      "name": "datas",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "JSONArray",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n    \"authorization\": {\n        \"code\": \"test\",\n        \"token\": \"7a6a2c0d-7508-4113-9c64-037f67e7a13c\"\n    },\n    \"datas\": {\n        \"waybillnumber\": [\n            \"9316760611\",\n            \"EV00000001847CN\",\n            \"SYS211112000010\"\n        ]\n    }\n}",
+  "response_example": "{\n    \"msg\": \"success\",\n    \"code\": 0,\n    \"data\": [\n        {\n            \"searchNumber\": \"9316760611\",\n            \"success\": true,\n            \"systemnumber\": \"8960230517000059\",\n            \"waybillnumber\": \"9316760611\",\n            \"customernumber1\": \"8960230517000059\",\n            \"forecastweight\": 1.000,\n            \"forecastmweight\": 0.166,\n            \"inweight\": 0.000,\n            \"inmweight\": 0.000,\n            \"inrweight\": 0.000,\n            \"square\": 0.001000,\n            \"number\": 1,\n            \"volumes\": []\n        },\n        {\n            \"searchNumber\": \"EV00000001847CN\",\n            \"success\": true,\n            \"systemnumber\": \"TEST230506000014\",\n            \"waybillnumber\": \"EV00000001847CN\",\n            \"customernumber1\": \"TEST230506000014\",\n            \"forecastweight\": 0.000,\n            \"forecastmweight\": 5.000,\n            \"inweight\": 30.000,\n            \"inmweight\": 5.000,\n            \"inrweight\": 0.000,\n            \"square\": 0.030000,\n            \"number\": 3,\n            \"volumes\": [\n                {\n                    \"number\": \"1-2\",\n                    \"prewidth\": 20.000,\n                    \"prelength\": 10.000,\n                    \"preweight\": 10.000,\n                    \"prenum\": 2,\n                    \"preheight\": 50.000,\n                    \"prerweight\": 0.000\n                },\n                {\n                    \"number\": \"3\",\n                    \"prewidth\": 20.000,\n                    \"prelength\": 10.000,\n                    \"preweight\": 10.000,\n                    \"prenum\": 1,\n                    \"preheight\": 50.000,\n                    \"prerweight\": 0.000\n                }\n            ]\n        },\n        {\n            \"searchNumber\": \"SYS211112000010\",\n            \"success\": false,\n            \"msg\": \"运单不存在\"\n        }\n    ]\n}"
+}

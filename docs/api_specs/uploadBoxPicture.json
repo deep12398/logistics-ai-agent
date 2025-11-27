@@ -1,0 +1,48 @@
+{
+  "api_name": "uploadBoxPicture",
+  "display_name": "上传收货图片  uploadBoxPicture",
+  "description": "通过此接口接收外接硬件设备推送的收货过机图片。",
+  "important_notes": [],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/uploadBoxPicture",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "level": 0,
+      "name": "datas",
+      "type": "JSONArray",
+      "length": "",
+      "required": false,
+      "description": "注意：每次请求一次最多传50个单号"
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "0：表示成功，-1：表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n    \"authorization\": {\n        \"token\": \"48720a65-5151-42a9-802d-91aebfa382fe\"\n    },\n    \"datas\": [\n        {\n            \"orderNoType\": \"1\",\n            \"childOrderNo\": \"KAJ22120500002-001\",\n            \"pictureUrl\": \"http://t6soft.com/YY07004843/1360400b-4e54-4c2c-ae52-10795f30af5c.PNG\"\n        },\n        {\n            \"orderNoType\": \"1\",\n            \"childOrderNo\": \"KAJ22120500002-002\",\n            \"pictureUrl\": \"http://t6soft.com/YY07004843/1360400b-4e54-4c2c-ae52-10795f30af5c.PNG\"\n        },\n        {\n            \"orderNoType\": \"1\",\n            \"childOrderNo\": \"KAJ22120500002-003\",\n            \"pictureSuffix\": \".JPG\",\n            \"pictureBase64\": \"/9j/4AAQSkZJRgABAQAAAQABAAD...\"\n        }\n    ]\n}",
+  "response_example": "{\n    \"msg\": \"成功\",\n    \"code\": 0,\n    \"data\": [\n        {\n            \"code\": -1,\n            \"msg\": \"单号不存在\",\n            \"childOrderNo\": \"KAJ22120500002-001\"\n        },\n        {\n            \"code\": 0,\n            \"msg\": \"成功\",\n            \"childOrderNo\": \"KAJ22120500002-002\"\n        },\n        {\n            \"code\": 0,\n            \"msg\": \"成功\",\n            \"childOrderNo\": \"KAJ22120500002-003\"\n        }\n    ]\n}"
+}

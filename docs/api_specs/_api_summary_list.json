@@ -1,0 +1,132 @@
+[
+  {
+    "api_name": "createOrder",
+    "display_name": "批量下单 Create Order",
+    "description": "通过此接口可实现客户批量提交订单数据下单到系统。"
+  },
+  {
+    "api_name": "createFbaOrder",
+    "display_name": "Fba批量下单 Create Fba Order",
+    "description": "通过此接口可实现客户批量提交订单数据下单到系统。"
+  },
+  {
+    "api_name": "label",
+    "display_name": "获取标签 Label",
+    "description": "通过此接口可获取标签文件。"
+  },
+  {
+    "api_name": "Express",
+    "display_name": "获取面单 Express",
+    "description": "通过此接口可获取面单文件。"
+  },
+  {
+    "api_name": "delete",
+    "display_name": "删除运单 delete",
+    "description": "通过此接口可删除未收货的运单。"
+  },
+  {
+    "api_name": "waybillnumber",
+    "display_name": "获取单号 Waybillnumber",
+    "description": "通过此接口可获取客户参考号对应的系统运单号和系统单号。"
+  },
+  {
+    "api_name": "orderAnnexs",
+    "display_name": "获取运单附件 orderAnnexs",
+    "description": "通过此接口可获取运单附件。"
+  },
+  {
+    "api_name": "orderRecSheets",
+    "display_name": "获取运单费用 orderRecSheets",
+    "description": "通过此接口可获取运单的应收费用。"
+  },
+  {
+    "api_name": "searchChannelPrice",
+    "display_name": "运费试算 searchChannelPrice",
+    "description": "通过此接口可实现试算指定渠道价格"
+  },
+  {
+    "api_name": "orderAmt",
+    "display_name": "获取运单预扣金额 orderAmt",
+    "description": "通过此接口可获运单预扣金额。"
+  },
+  {
+    "api_name": "orderVolume",
+    "display_name": "获取运单收货材积信息 orderVolume",
+    "description": "通过此接口可获取运单的收货材积相关信息。"
+  },
+  {
+    "api_name": "orderPickup",
+    "display_name": "获取运单提货信息 orderPickup",
+    "description": "通过此接口可获取运单的提货相关信息。"
+  },
+  {
+    "api_name": "equipReceipt",
+    "display_name": "设备收货  equipReceipt",
+    "description": "通过此接口接收外接硬件设备推送的订单操作信息。"
+  },
+  {
+    "api_name": "uploadBoxPicture",
+    "display_name": "上传收货图片  uploadBoxPicture",
+    "description": "通过此接口接收外接硬件设备推送的收货过机图片。"
+  },
+  {
+    "api_name": "channel",
+    "display_name": "查询渠道 Channel",
+    "description": "通过此接口可查询系统渠道信息。"
+  },
+  {
+    "api_name": "insurance",
+    "display_name": "查询投保类型  Insurance",
+    "description": "通过此接口可查询系统支持的投保类型。"
+  },
+  {
+    "api_name": "productType",
+    "display_name": "查询物品类别  Product Type",
+    "description": "通过此接口可查询系统支持的物品类别信息。"
+  },
+  {
+    "api_name": "declareType",
+    "display_name": "查询报关类型  Declare Type",
+    "description": "通过此接口可查询系统支持的报关类型。"
+  },
+  {
+    "api_name": "destination",
+    "display_name": "查询目的地  Destination",
+    "description": "通过此接口可查询系统支持的目的地信息。"
+  },
+  {
+    "api_name": "currency",
+    "display_name": "查询币别  Currency",
+    "description": "通过此接口可查询系统可用的币别。"
+  },
+  {
+    "api_name": "termsofsalecode",
+    "display_name": "查询销售条款  Terms of sale",
+    "description": "通过此接口可查询系统渠道信息。"
+  },
+  {
+    "api_name": "exportreasoncode",
+    "display_name": "查询出口原因  Export reason",
+    "description": "通过此接口可查询系统渠道信息。"
+  },
+  {
+    "api_name": "track",
+    "display_name": "查询轨迹  Track",
+    "description": "通过此接口可查询系统运单的轨迹信息。"
+  },
+  {
+    "api_name": "price",
+    "display_name": "查询报价  Price",
+    "description": "通过此接口可查询指定客户的订单价格信息。"
+  },
+  {
+    "api_name": "dataPush",
+    "display_name": "数据推送 Data Push",
+    "description": "通过此接口可推送特定数据给系统。"
+  },
+  {
+    "api_name": "receivePlatformData",
+    "display_name": "接收平台信息 Receive PlatformData",
+    "description": "通过此接口可接收平台标签和尾程单号"
+  }
+]

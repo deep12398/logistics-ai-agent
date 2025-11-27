@@ -1,0 +1,31 @@
+{
+  "api_name": "productType",
+  "display_name": "查询物品类别  Product Type",
+  "description": "通过此接口可查询系统支持的物品类别信息。",
+  "important_notes": [],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/getProductType",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "GET",
+  "request_params": [],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n    \"msg\": \"success\",\n    \"code\": 0,\n    \"data\": [\n        {\n            \"code\": 1,\n            \"cnname\": \"普货\",\n            \"batteryflag\": 0,\n            \"productname\": \"普货\",\n            \"isinputbattery\": 0,\n            \"batterydesc\": \"\",\n            \"enname\": \"General goods\"\n        },\n        {\n            \"code\": 2,\n            \"cnname\": \"内置电池产品\",\n            \"batteryflag\": 1,\n            \"productname\": \"手机,电子表,笔记本\",\n            \"isinputbattery\": 1,\n            \"batterydesc\": \"有内置电池\",\n            \"enname\": \"electrify\"\n        }\n    ]\n}",
+  "response_example": ""
+}

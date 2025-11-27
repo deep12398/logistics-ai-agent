@@ -1,0 +1,50 @@
+{
+  "api_name": "orderAnnexs",
+  "display_name": "获取运单附件 orderAnnexs",
+  "description": "通过此接口可获取运单附件。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/orderAnnexs",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "level": 0,
+      "name": "datas",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n\t\t\t    \"authorization\": {\n\t\t\t        \"code\": \"KJHB\",\n\t\t\t        \"token\": \"c60bf762-01f7-470e-8c8f-acde06c81fed\"\n\t\t\t    },\n\t\t\t    \"datas\": {\n\t\t\t        \"waybillnumber\": \"1Z9T2T310307558953\"\n\t\t\t    }\n\t\t\t}",
+  "response_example": "{\n\t\t\t    \"code\": 0,\n\t\t\t    \"msg\": \"调用成功\",\n\t\t\t    \"data\": [\n\t\t\t        {\n\t\t\t            \"name\": \"1ZSTNGDDEI1602233905332.jpg\",\n\t\t\t            \"annex\": \"http://192.168.1.88:9999/resources/upload/order/annex/2022-5/SNQODJVBDI1651912185366.jpg\",\n\t\t\t            \"editor\": \"大伟\",\n\t\t\t            \"editdate\": \"2022-05-07 16:29:45\"\n\t\t\t        }\n\t\t\t    ]\n\t\t\t}"
+}

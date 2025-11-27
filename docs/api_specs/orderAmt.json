@@ -1,0 +1,50 @@
+{
+  "api_name": "orderAmt",
+  "display_name": "获取运单预扣金额 orderAmt",
+  "description": "通过此接口可获运单预扣金额。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/orderAmt",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "level": 0,
+      "name": "customernumber",
+      "type": "String",
+      "length": "",
+      "required": true,
+      "description": "客户参考号1"
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n\t\t\t    \"authorization\": {\n\t\t\t        \"code\": \"David\",\n\t\t\t        \"token\": \"48720a65-5151-42a9-802d-91aebfa382fe\"\n\t\t\t    },\n\t\t\t    \"customernumber\": \"T620231107330\"\n\t\t\t}",
+  "response_example": "{\n\t\t\t    \"msg\": \"success\",\n\t\t\t    \"code\": 0,\n\t\t\t    \"data\": {\n\t\t\t        \"amount\": 1583.930,\n\t\t\t        \"currencyname\": \"港元\",\n\t\t\t        \"amountcny\": 1286.151,\n\t\t\t        \"currencycode\": \"HKD\"\n\t\t\t    }\n\t\t\t}"
+}

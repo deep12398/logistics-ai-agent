@@ -1,0 +1,94 @@
+{
+  "api_name": "waybillnumber",
+  "display_name": "获取单号 Waybillnumber",
+  "description": "通过此接口可获取客户参考号对应的系统运单号和系统单号。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/waybillnumber",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "level": 0,
+      "name": "datas",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    },
+    {
+      "name": "code",
+      "description": "0：表示成功，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "customernumber",
+      "description": "客户参考号1"
+    },
+    {
+      "name": "systemnumber",
+      "description": "我方系统单号"
+    },
+    {
+      "name": "waybillnumber",
+      "description": "运单号"
+    },
+    {
+      "name": "tracknumber",
+      "description": "转单号"
+    },
+    {
+      "name": "shortnumber",
+      "description": "短单号"
+    },
+    {
+      "name": "childs",
+      "description": "子单号"
+    },
+    {
+      "name": "systemnumber",
+      "description": "系统子单号"
+    },
+    {
+      "name": "customernumber",
+      "description": "客户子单号"
+    },
+    {
+      "name": "tracknumber",
+      "description": "转单子单号"
+    }
+  ],
+  "request_example": "{\n\t\t\t    \"authorization\": {\n\t\t\t        \"code\": \"KJHB\",\n\t\t\t        \"token\": \"c60bf762-01f7-470e-8c8f-acde06c81fed\"\n\t\t\t    },\n\t\t\t    \"datas\": {\n\t\t\t        \"customernumber\": [\n\t\t\t            \"T620200611-1001\",\n\t\t\t            \"T620200611-1002\"\n\t\t\t        ]\n\t\t\t    }\n\t\t\t}",
+  "response_example": "{\n\t\t\t    \"code\": 0,\n\t\t\t    \"msg\": \"调用成功\",\n\t\t\t    \"data\": {\n\t\t\t        \"customernumber\": [\n\t\t\t            {\n\t\t\t                \"code\": 0,\n\t\t\t                \"msg\": \"获取单号成功\",\n\t\t\t                \"customernumber\": \"T620200611-1001\",\n\t\t\t                \"systemnumber\": \"1591857709631\",\n\t\t\t                \"waybillnumber\": \"926129030293605\",\n\t\t\t                \"tracknumber\": \"1Z76V3R40448621361\",\n\t\t\t                \"childs\": [\n\t\t\t                    {\n\t\t\t                        \"customernumber\": \"CH-85120-1001\",\n\t\t\t                        \"systemnumber\": \"1591857709631-1\",\n\t\t\t                        \"tracknumber\": \"1Z76V3R40448621361\"\n\t\t\t                    },\n\t\t\t                    {\n\t\t\t                        \"customernumber\": \"CH-85120-1002\",\n\t\t\t                        \"systemnumber\": \"1591857709631-2\",\n\t\t\t                        \"tracknumber\": \"1Z76V3R40448621362\"\n\t\t\t                    }\n\t\t\t                ]\n\t\t\t            },\n\t\t\t            {\n\t\t\t                \"code\": -1,\n\t\t\t                \"msg\": \"单号系统中不存在\",\n\t\t\t                \"customernumber\": \"T620200611-10021\"\n\t\t\t            }\n\t\t\t        ]\n\t\t\t    }\n\t\t\t}"
+}

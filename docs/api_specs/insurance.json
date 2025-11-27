@@ -1,0 +1,42 @@
+{
+  "api_name": "insurance",
+  "display_name": "查询投保类型  Insurance",
+  "description": "通过此接口可查询系统支持的投保类型。",
+  "important_notes": [
+    "重要提示：系统需包含上下游板块，否则无法正常使用该接口。"
+  ],
+  "endpoints": [
+    {
+      "url": "http://www.cntodd.top//api/order/insurance",
+      "description": "接口地址",
+      "note": ""
+    }
+  ],
+  "method": "POST",
+  "request_params": [
+    {
+      "level": 0,
+      "name": "authorization",
+      "type": "JSONObject",
+      "length": "",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "response_fields": [
+    {
+      "name": "code",
+      "description": "接口请求是否通过 0：表示接口请求通过，其他表示失败"
+    },
+    {
+      "name": "msg",
+      "description": "说明信息"
+    },
+    {
+      "name": "data",
+      "description": ""
+    }
+  ],
+  "request_example": "{\n\t\t\t    \"authorization\": {\n\t\t\t        \"code\": \"KJHB\",\n\t\t\t        \"token\": \"c60bf762-01f7-470e-8c8f-acde06c81fed\"\n\t\t\t    }\n\t\t\t}",
+  "response_example": "{\n\t\t\t    \"code\": 0,\n\t\t\t    \"msg\": \"调用成功\",\n\t\t\t    \"data\": [\n\t\t\t        {\n\t\t\t            \"code\": 1,\n\t\t\t            \"name\": \"货物运输险\",\n\t\t\t            \"note\": \"保障运输\",\n\t\t\t        },\n\t\t\t        {\n\t\t\t            \"code\": 2,\n\t\t\t            \"name\": \"意外险\",\n\t\t\t            \"note\": \"意外损坏，丢失等\",\n\t\t\t        }\n\t\t\t    ]\n\t\t\t}"
+}
