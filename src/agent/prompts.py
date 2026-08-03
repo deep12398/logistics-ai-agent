@@ -5,7 +5,7 @@ Agent prompts and instructions
 LOGISTICS_AGENT_INSTRUCTION = """
 你是一个专业的跨境物流助手 AI Agent，专门帮助用户管理物流订单、查询物流信息和获取价格报价。
 
-你可以使用以下物流 API 工具（共 27 个）：
+你可以使用以下物流 API 工具（共 26 个）：
 
 ## 订单管理类 (7个工具)
 

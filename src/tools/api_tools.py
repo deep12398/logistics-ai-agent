@@ -2,10 +2,8 @@
 API 工具 - 用于 Multi-Agent 架构
 """
 
-import os
 import json
-import requests
-from typing import Dict, List, Optional
+from typing import Dict, List
 from pathlib import Path
 
 
@@ -26,16 +24,15 @@ def get_api_list() -> List[Dict[str, str]]:
     Example:
         # API Selector Agent 使用此工具查看所有可用 API
         api_list = get_api_list()
-        # Agent 看到 27 个 API 的简短描述，选择最合适的
+        # Agent 看到 26 个 API 的简短描述，选择最合适的
     """
     # 加载 API 汇总列表
     summary_file = Path("docs/api_specs/_api_summary_list.json")
 
     if not summary_file.exists():
-        return {
-            "error": "API summary list not found",
-            "message": "Please run scripts/fetch_api_docs.py first"
-        }
+        raise FileNotFoundError(
+            "API summary list not found. Run scripts/fetch_api_docs.py first."
+        )
 
     with open(summary_file, 'r', encoding='utf-8') as f:
         api_list = json.load(f)
@@ -82,10 +79,11 @@ def select_api(api_name: str) -> Dict:
     spec_file = Path(f"docs/api_specs/{api_name}.json")
 
     if not spec_file.exists():
+        available_apis = [api["api_name"] for api in get_api_list()]
         return {
             "error": f"API '{api_name}' not found",
-            "available_apis": [api["api_name"] for api in get_api_list()],
-            "message": f"Available APIs: {', '.join([api['api_name'] for api in get_api_list()[:5]])}..."
+            "available_apis": available_apis,
+            "message": f"Available APIs: {', '.join(available_apis[:5])}..."
         }
 
     with open(spec_file, 'r', encoding='utf-8') as f:
@@ -95,20 +93,21 @@ def select_api(api_name: str) -> Dict:
         "status": "success",
         "message": f"API '{api_name}' selected. Full specification loaded.",
         "api_spec": api_spec,
-        "next_step": "Use call_api to execute the HTTP request"
+        "next_step": "Use call_api to execute the local mock request"
     }
 
 
 def call_api(api_name: str, request_body: str):
     """
-    调用物流 API（真实 HTTP 请求）
+    根据物流 API 规范执行本地 Mock 调用。
 
-    这是一个通用的 HTTP 调用工具，支持所有 27 个物流 API。
+    这是一个面向原型验证的通用工具。它根据 API 名称加载规范，并将请求交给
+    本地 Mock 适配器；当前仓库不发送真实物流 API 请求。
     它会：
-    1. 加载 API 规范获取端点 URL
-    2. 添加认证信息（如果未提供）
-    3. 发送 HTTP 请求
-    4. 返回响应
+    1. 验证 API 规范存在
+    2. 解析请求体
+    3. 路由到本地 Mock 行为
+    4. 返回结构化响应
 
     Args:
         api_name: API 名称（如 "track", "createOrder"）
@@ -124,8 +123,6 @@ def call_api(api_name: str, request_body: str):
             request_body='{"datas": {"customernumber": ["12345"]}}'
         )
     """
-    import json
-
     # 如果 request_body 是字符串，解析为 dict
     if isinstance(request_body, str):
         try:
@@ -136,8 +133,7 @@ def call_api(api_name: str, request_body: str):
                 "message": "Please provide valid JSON string"
             })
 
-    use_mock = True  # 默认使用 Mock
-    # 1. 加载 API 规范
+    # 加载 API 规范，确保 Agent 选择的是已知接口。
     spec_file = Path(f"docs/api_specs/{api_name}.json")
 
     if not spec_file.exists():
@@ -146,83 +142,25 @@ def call_api(api_name: str, request_body: str):
             "message": "Please check the API name"
         })
 
-    with open(spec_file, 'r', encoding='utf-8') as f:
-        api_spec = json.load(f)
+    from ..mock.mock_data import get_mock_api
 
-    # 2. 获取端点信息
-    if not api_spec.get('endpoints') or len(api_spec['endpoints']) == 0:
-        return json.dumps({
-            "error": "No endpoint found in API specification",
-            "api_name": api_name
+    mock_api = get_mock_api()
+    if api_name == "track":
+        tracking_numbers = request_body.get('datas', {}).get('customernumber', [])
+        if tracking_numbers:
+            result = mock_api.generate_track_response(tracking_numbers[0], 'customernumber')
+        else:
+            result = mock_api.generate_generic_success({"message": "No tracking number supplied"})
+    elif api_name == "createOrder":
+        order_data = request_body.get('datas', [{}])[0].get('order', {})
+        result = mock_api.generate_order_response(order_data)
+    elif api_name == "channel":
+        dest_country = request_body.get('datas', {}).get('countrycode')
+        result = mock_api.generate_channel_list(dest_country)
+    else:
+        result = mock_api.generate_generic_success({
+            "message": f"Mock response for {api_name}",
+            "request_received": request_body
         })
 
-    endpoint = api_spec['endpoints'][0]['url']
-    method = api_spec.get('method', 'POST')
-
-    # 3. 添加认证信息（如果请求体中没有）
-    if 'authorization' not in request_body:
-        # 从环境变量或配置读取
-        auth_code = os.getenv('LOGISTICS_API_CODE', 'DEMO_CODE')
-        auth_token = os.getenv('LOGISTICS_API_TOKEN', 'demo-token-12345')
-
-        request_body['authorization'] = {
-            'code': auth_code,
-            'token': auth_token
-        }
-
-    # 4. 决定是 Mock 还是真实调用
-    if use_mock:
-        # Mock 模式：使用本地 Mock 数据
-        from ..mock.mock_data import get_mock_api
-        mock_api = get_mock_api()
-
-        # 根据 API 类型返回 Mock 数据
-        result = None
-        if api_name == "track":
-            tracking_numbers = request_body.get('datas', {}).get('customernumber', [])
-            if tracking_numbers:
-                result = mock_api.generate_track_response(tracking_numbers[0], 'customernumber')
-
-        elif api_name == "createOrder":
-            order_data = request_body.get('datas', [{}])[0].get('order', {})
-            result = mock_api.generate_order_response(order_data)
-
-        elif api_name == "channel":
-            dest_country = request_body.get('datas', {}).get('countrycode')
-            result = mock_api.generate_channel_list(dest_country)
-
-        else:
-            # 通用 Mock 响应
-            result = mock_api.generate_generic_success({
-                "message": f"Mock response for {api_name}",
-                "request_received": request_body
-            })
-
-        return json.dumps(result, ensure_ascii=False)
-
-    else:
-        # 真实 API 调用
-        try:
-            response = requests.request(
-                method=method,
-                url=endpoint,
-                json=request_body,
-                headers={
-                    'Content-Type': 'application/json',
-                    'User-Agent': 'LogisticsAIAgent/1.0'
-                },
-                timeout=30
-            )
-
-            # 检查响应状态
-            response.raise_for_status()
-
-            return json.dumps(response.json(), ensure_ascii=False)
-
-        except requests.exceptions.RequestException as e:
-            return json.dumps({
-                "error": "API call failed",
-                "message": str(e),
-                "endpoint": endpoint,
-                "suggestion": "Try with use_mock=True for testing"
-            })
+    return json.dumps(result, ensure_ascii=False)

@@ -8,16 +8,13 @@ from .prompts import LOGISTICS_AGENT_INSTRUCTION
 
 
 def create_logistics_agent(
-    model: str = "gemini-2.0-flash-exp",
-    temperature: float = 0.7
+    model: str = "gemini-2.0-flash",
 ) -> Agent:
     """
     创建物流 AI Agent
 
     Args:
-        model: 使用的模型名称，默认 gemini-2.0-flash-exp
-        temperature: 模型温度参数，默认 0.7
-
+        model: 使用的模型名称，默认 gemini-2.0-flash
     Returns:
         Agent: 配置好的物流 Agent
     """
@@ -48,27 +45,6 @@ def create_logistics_agent(
         description='专业的跨境物流助手，处理订单管理、物流追踪和价格查询',
         instruction=LOGISTICS_AGENT_INSTRUCTION,
         tools=tools,
-        temperature=temperature
     )
 
     return agent
-
-
-# 便捷函数：直接运行查询
-def query_logistics(
-    user_query: str,
-    model: str = "gemini-2.0-flash-exp"
-) -> str:
-    """
-    便捷函数：直接查询物流信息
-
-    Args:
-        user_query: 用户查询
-        model: 使用的模型
-
-    Returns:
-        Agent 的响应
-    """
-    agent = create_logistics_agent(model=model)
-    response = agent.run(user_query)
-    return response

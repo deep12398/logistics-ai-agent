@@ -91,8 +91,8 @@ def create_request_builder_instruction(api_spec: dict) -> str:
 - 必需参数必须提供
 - 参数类型必须正确（String, Integer, Double, JSONArray, JSONObject 等）
 
-### 4. 调用 API
-使用 `call_api(api_name="{api_name}", request_body={{...}})` 执行 HTTP 请求。
+### 4. 调用 Mock 适配器
+使用 `call_api(api_name="{api_name}", request_body={{...}})` 执行本地模拟请求。
 
 ## 示例场景
 
@@ -130,7 +130,7 @@ def create_request_builder_instruction(api_spec: dict) -> str:
 
 ## 工具使用
 
-- `call_api(api_name, request_body)` - 执行 HTTP 请求
+- `call_api(api_name, request_body)` - 根据 API 规范执行本地模拟请求
 
 现在，请根据用户输入构造请求并调用 API！
 """

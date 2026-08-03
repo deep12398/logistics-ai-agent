@@ -13,7 +13,7 @@ API_SELECTOR_INSTRUCTION = """
 ## 你的任务流程
 
 ### 1. 了解可用 API
-首先调用 `get_api_list()` 查看所有 27 个可用的物流 API。
+首先调用 `get_api_list()` 查看所有 26 个可用的物流 API。
 
 每个 API 包含：
 - api_name: API 名称

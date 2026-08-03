@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logistics-ai-agent"
+version = "0.1.0"
+description = "Two-stage logistics API routing agent backed by structured specifications and mock tools"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-adk>=1.0.0,<2.0.0",
+    "python-dotenv>=1.0.0",
+    "beautifulsoup4>=4.12.0",
+    "Flask>=3.0.0",
+    "Flask-CORS>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+
+[project.scripts]
+logistics-ai-agent = "main:main"
+
+[project.urls]
+Repository = "https://github.com/leo-wang-dev/logistics-ai-agent"
+
+[tool.setuptools]
+py-modules = ["main", "api_server"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]

@@ -6,7 +6,7 @@
 import os
 import sys
 from dotenv import load_dotenv
-from src.agent.logistics_agent import create_logistics_agent
+from src.agent.coordinator_agent import query_logistics_simple
 
 
 def print_banner():
@@ -95,15 +95,7 @@ def main():
     # 打印欢迎横幅
     print_banner()
 
-    try:
-        # 创建 Agent
-        print("🔄 正在初始化 AI Agent...")
-        agent = create_logistics_agent()
-        print("✅ AI Agent 已就绪！\n")
-
-    except Exception as e:
-        print(f"❌ 初始化失败: {str(e)}")
-        sys.exit(1)
+    print("✅ AI Agent 已就绪！\n")
 
     # 交互式命令行循环
     while True:
@@ -132,8 +124,8 @@ def main():
             print("\n🤖 Agent: ", end="", flush=True)
 
             try:
-                response = agent.run(user_input)
-                print(response)
+                result = query_logistics_simple(user_input)
+                print(result.get("final_response") or result)
 
             except Exception as e:
                 print(f"\n❌ 处理错误: {str(e)}")

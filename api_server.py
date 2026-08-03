@@ -35,8 +35,7 @@ def index():
                 "method": "POST",
                 "description": "查询物流信息",
                 "parameters": {
-                    "query": "用户查询（文本或语音转文本）",
-                    "use_mock": "是否使用 Mock 数据（可选，默认 true）"
+                    "query": "用户查询（文本或语音转文本）"
                 }
             },
             "/health": {
@@ -100,8 +99,7 @@ def query():
 
     请求格式：
     {
-        "query": "我想查询id为12345的订单",
-        "use_mock": true  // 可选，默认 true
+        "query": "我想查询id为12345的订单"
     }
 
     响应格式：
@@ -132,8 +130,6 @@ def query():
         }), 400
 
     user_query = data['query']
-    use_mock = data.get('use_mock', True)  # 默认使用 Mock
-
     try:
         # 检查 API Key
         if not os.getenv('GOOGLE_API_KEY'):
@@ -144,7 +140,7 @@ def query():
             }), 500
 
         # 处理查询
-        result = query_logistics_simple(user_query, use_mock=use_mock)
+        result = query_logistics_simple(user_query)
 
         # 计算处理时间
         end_time = datetime.now()

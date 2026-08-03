@@ -9,7 +9,7 @@ from .api_selector_agent import create_api_selector_agent
 from .request_builder_agent import create_request_builder_agent
 
 
-async def process_logistics_query(user_query: str, use_mock: bool = True) -> dict:
+async def process_logistics_query(user_query: str) -> dict:
     """
     处理物流查询的主流程（两阶段）
 
@@ -25,8 +25,6 @@ async def process_logistics_query(user_query: str, use_mock: bool = True) -> dic
 
     Args:
         user_query (str): 用户的查询，如 "我想查询id为12345的订单"
-        use_mock (bool): 是否使用 Mock 数据（默认 True）
-
     Returns:
         dict: 包含完整的处理结果
             {
@@ -45,7 +43,6 @@ async def process_logistics_query(user_query: str, use_mock: bool = True) -> dic
     """
     result = {
         "user_query": user_query,
-        "use_mock": use_mock,
         "stages": {}
     }
 
@@ -202,16 +199,13 @@ def extract_api_name_from_response(response: str) -> str:
     Returns:
         str: API 名称，如 "track", "createOrder"
     """
-    # 常见的 API 名称
-    api_names = [
-        "track", "createOrder", "createFbaOrder", "label", "Express",
-        "delete", "waybillnumber", "pageOrders", "orderAnnexs",
-        "orderRecSheets", "searchChannelPrice", "orderAmt", "orderVolume",
-        "orderPickup", "equipReceipt", "uploadBoxPicture", "channel",
-        "insurance", "productType", "declareType", "destination",
-        "currency", "termsofsalecode", "exportreasoncode", "price",
-        "dataPush", "receivePlatformData"
-    ]
+    from ..tools.api_tools import get_api_list
+
+    api_names = sorted(
+        (api["api_name"] for api in get_api_list()),
+        key=len,
+        reverse=True,
+    )
 
     response_lower = response.lower()
 
@@ -225,16 +219,14 @@ def extract_api_name_from_response(response: str) -> str:
 
 
 # 创建一个简化的协调器函数（直接使用，不需要 Agent）
-def query_logistics_simple(user_query: str, use_mock: bool = True) -> dict:
+def query_logistics_simple(user_query: str) -> dict:
     """
     简化版本：直接协调两个阶段，不使用额外的 Coordinator Agent
 
     Args:
         user_query: 用户查询
-        use_mock: 是否使用 Mock
-
     Returns:
         dict: 处理结果
     """
     import asyncio
-    return asyncio.run(process_logistics_query(user_query, use_mock=use_mock))
+    return asyncio.run(process_logistics_query(user_query))

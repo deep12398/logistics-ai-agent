@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 BASE_URL = "http://47.115.60.18/api/doc"
 
-# 27 个 API 名称
+# 27 个源文档页面；当前规范目录的公开 catalog 包含 26 个可用 API。
 API_NAMES = [
     "createOrder", "createFbaOrder", "label", "Express", "delete",
     "waybillnumber", "pageOrders", "orderAnnexs", "orderRecSheets",
