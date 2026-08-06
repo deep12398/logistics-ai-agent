@@ -9,6 +9,9 @@ from dotenv import load_dotenv
 from src.agent.coordinator_agent import query_logistics_simple
 
 
+PROGRAM_VERSION = "0.1.0"
+
+
 def print_banner():
     """打印欢迎横幅"""
     banner = """
@@ -79,6 +82,10 @@ def print_help():
 
 def main():
     """主函数"""
+    if "--version" in sys.argv[1:]:
+        print(PROGRAM_VERSION)
+        return
+
     # 加载环境变量
     load_dotenv()
 
